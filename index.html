@@ -226,6 +226,37 @@ pre.payload{background:#FAFAFA;border:1px solid #f0f0f0;border-radius:10px;paddi
 @keyframes ctaArrow{0%,100%{transform:translateX(0)}50%{transform:translateX(4px)}}
 @media (prefers-reduced-motion:reduce){.link-btn.cta,.link-btn.cta .arw{animation:none}}
 .link-btn.cta:hover{background:#e05a10;border-color:#e05a10}
+
+/* ── 메뉴 검수: 리포트 안내 카드 · 전송 확인 ── */
+.rv-card{border:1.5px solid #F3CDB5;background:#FFFBF8;border-radius:16px;padding:16px 16px 6px;margin:0 0 16px}
+.rv-card-title{font-size:14.5px;font-weight:800;color:#00294B;margin-bottom:12px;letter-spacing:-.3px}
+.rv-step{display:flex;gap:11px;align-items:flex-start;margin-bottom:12px}
+.rv-num{flex-shrink:0;width:24px;height:24px;border-radius:50%;background:#EF6820;color:#fff;font-size:12.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.rv-step-t{font-size:14.5px;font-weight:800;color:#222;line-height:1.45}
+.rv-step-s{font-size:13px;color:#666;line-height:1.55;margin-top:2px;word-break:keep-all}
+.rv-mock{margin:4px 0 12px 35px;padding:12px;border-radius:12px;background:#fff;border:1px dashed #e3c7b5}
+.rv-mock-cap{font-size:11.5px;color:#999;font-weight:700;margin-bottom:8px}
+.rv-mock-opts{display:flex;gap:6px;margin-bottom:8px}
+.rv-opt{flex:1;padding:9px 6px;border:1.5px solid #e6e6e6;border-radius:10px;font-size:12.5px;font-weight:700;color:#555;text-align:center;background:#fafafa}
+.rv-mock-btn{padding:10px;border-radius:50px;background:#EF6820;color:#fff;font-size:13px;font-weight:800;text-align:center}
+.rv-confirm{border:2px solid #EF6820;border-radius:16px;padding:16px;margin:0 0 10px;background:#fff;box-shadow:0 6px 18px rgba(239,104,32,.14)}
+.rv-q{font-size:16px;font-weight:800;color:#222;line-height:1.5;margin-bottom:6px;word-break:keep-all}
+.rv-q b,.rv-sub b{color:#EF6820}
+.rv-sub{font-size:13.5px;color:#555;line-height:1.6;margin-bottom:14px;word-break:keep-all}
+.rv-btns{display:flex;gap:8px}
+.rv-btns .btn{padding:14px;font-size:15px}
+.rv-btns .btn-no{flex:0 0 34%;background:#f4f4f4;color:#555;border:1.5px solid #EF6820}
+.rv-hint{margin-top:12px;font-size:13.5px;color:#444;line-height:1.6;background:#FFF6F0;border-radius:10px;padding:11px 12px;word-break:keep-all}
+.rv-hint b{color:#EF6820}
+.rv-hint a{display:inline-block;margin-top:6px;color:#EF6820;font-weight:800;text-decoration:none}
+.rv-done{display:flex;align-items:center;gap:10px;border-color:#EF6820;background:#FFF4EE;box-shadow:none}
+.rv-done-ico{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:#EF6820;color:#fff;font-size:15px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.rv-done-t{font-size:15px;font-weight:800;color:#EF6820}
+.rv-done-s{font-size:12.5px;color:#999;margin-top:2px}
+.rv-modal{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px}
+.rv-modal.hide{display:none}
+.rv-modal .rv-confirm{width:100%;max-width:420px;margin:0;box-shadow:0 12px 32px rgba(0,0,0,.18)}
+.rv-mock-done{margin-top:8px;font-size:12.5px;font-weight:800;color:#1a8a4a;text-align:center}
 </style>
 <style>.guide{border:1px solid #e1e7ed;border-radius:20px;background:#fff;overflow:hidden;margin:18px 0 22px;box-shadow:0 6px 22px #00294b08}
 .guide-heading{padding:15px 16px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -425,18 +456,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <!-- 검수 전 매장용 전체 버전 (기본) -->
       <div id="a0Full">
       <div class="page-hero">
-        <div class="page-title">먼저 <em>메뉴</em>부터<br>확인해 주세요</div>
-        <div class="page-sub">메뉴 등록은 파트너지원팀에서 직접 진행하고 있습니다. 오차가 있을 수 있어 전체적인 검수 과정이 반드시 필요합니다.</div>
+        <div class="page-title">먼저 <em>메뉴 검수</em> 결과를<br>보내주세요</div>
+        <div class="page-sub">메뉴는 파트너지원팀이 직접 등록해 오차가 있을 수 있어요. 검수 리포트에서 결과를 보내주셔야 다음 단계로 넘어갈 수 있어요.</div>
       </div>
 
-      <a class="link-btn cta" id="reviewLinkFull" href="https://ceo.passorder.co.kr/login" target="_blank" rel="noopener"><span>메뉴 검수 페이지 열기</span><span class="arw">→</span></a>
+      <a class="link-btn cta" id="reviewLinkFull" href="https://ceo.passorder.co.kr/login" target="_blank" rel="noopener"><span>검수 리포트 열기</span><span class="arw">→</span></a>
 
-      <div class="section-label">확인하는 방법</div>
-      <ol class="howto">
-        <li>위 버튼으로 <b>메뉴 검수 페이지</b>를 엽니다. 우리 매장이 고객 앱에서 어떻게 보이는지 바로 확인할 수 있습니다.</li>
-        <li>메뉴 이름·가격·옵션·미판매 메뉴를 확인하고, 페이지 맨 아래에서 <b>검수 결과를 회신</b>합니다. 수정이 필요하면 바로 요청하실 수 있습니다.</li>
-        <li>회신하셨으면 이 페이지로 돌아와 아래 체크를 눌러주세요.</li>
-      </ol>
+      <div class="rv-card">
+        <div class="rv-card-title">검수 리포트에서 이렇게 해주세요</div>
+        <div class="rv-step"><div class="rv-num">1</div><div>
+          <div class="rv-step-t">매장 화면 확인</div>
+          <div class="rv-step-s">'지금 바로 매장 화면 확인하기'를 눌러 사진과 적립 설정이 맞는지 봐주세요.</div></div></div>
+        <div class="rv-step"><div class="rv-num">2</div><div>
+          <div class="rv-step-t">메뉴 확인</div>
+          <div class="rv-step-s">메뉴 이름·가격·옵션·품절 메뉴, 먹고갈게요/가져갈게요 설정을 확인해 주세요.</div></div></div>
+        <div class="rv-step"><div class="rv-num">3</div><div>
+          <div class="rv-step-t">맨 아래에서 결과 전송</div>
+          <div class="rv-step-s">'검수 완료 후 회신'에서 결과를 고르고 <b>검수 결과 전송하기</b>를 눌러주세요.</div></div></div>
+        <div class="rv-mock" aria-hidden="true">
+          <div class="rv-mock-cap">리포트 맨 아래 화면</div>
+          <div class="rv-mock-opts"><div class="rv-opt">수정 사항 없음</div><div class="rv-opt">수정이 필요해요</div></div>
+          <div class="rv-mock-btn">검수 결과 전송하기</div>
+          <div class="rv-mock-done">✓ 회신이 완료되었습니다!</div>
+        </div>
+      </div>
+
 
       <details class="more" id="reviewMore">
         <summary>사장님 페이지에서 직접 보시려면</summary>
@@ -451,15 +495,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="warn-b">메뉴 검수를 진행하지 않아 발생할 수 있는 문제(가격 오등록 등)에 대해서는 패스오더에서 책임지지 않습니다. 번거로우시더라도 꼭 확인 후 체크해 주세요.</div>
       </div>
 
-      <div class="check-item lockable" id="chk-menu" onclick="togLock(this,'menuVerified')">
+      <!-- 검수 전 매장: 체크박스 대신 이 확인 카드 하나로 (체크 상태는 아래 숨긴 chk-menu 에 그대로 기록) -->
+      <!-- 체크를 누르면 뜨는 확인 창 → '네, 전송했어요'면 아래 완료 카드로 바뀜 -->
+      <div class="rv-modal hide" id="rvAsk" onclick="if(event.target===this)rvClose()">
+        <div class="rv-confirm" role="dialog" aria-modal="true">
+          <div class="rv-q">검수 리포트에서 <b>검수 결과 전송하기</b>를 누르셨나요?</div>
+          <div class="rv-sub">전송이 되면 리포트 화면에 <b>'회신이 완료되었습니다!'</b>가 나와요.</div>
+          <div class="rv-btns">
+            <button type="button" class="btn btn-no" onclick="rvNo()">아직이요</button>
+            <button type="button" class="btn btn-primary" onclick="rvYes()">네, 전송했어요</button>
+          </div>
+        </div>
+      </div>
+      <div class="rv-confirm rv-done hide" id="rvDoneBox">
+        <div class="rv-done-ico">✓</div>
+        <div><div class="rv-done-t">검수 결과 전송 확인</div><div class="rv-done-s" id="rvDoneAt"></div></div>
+      </div>
+
+      <div class="check-item lockable" id="chk-menu" onclick="menuCheck(this,'menuVerified')">
         <div class="chk"></div>
         <div class="check-body">
-          <div class="check-label">메뉴를 확인했고, 검수 결과를 회신했습니다</div>
-          <div class="check-sub">체크하시면, 메뉴 검수가 완료된 것으로 간주되며 주문 접수를 위한 다음 안내가 진행됩니다.</div>
+          <div class="check-label">검수 리포트에서 결과를 전송했습니다</div>
+          <div class="check-sub">'회신이 완료되었습니다!'를 확인한 뒤 체크해 주세요. 체크하시면 주문 접수를 위한 다음 안내가 진행됩니다.</div>
           <div class="lock-stamp hide" id="stamp-menu"></div>
         </div>
       </div>
-      <div class="err" id="a0Err">메뉴 검수 페이지에서 확인·회신하신 뒤 체크해 주세요.</div>
+      <div class="err" id="a0Err">먼저 '검수 리포트 열기'를 눌러 검수를 진행한 다음 결과를 전송해 주세요.</div>
+      <div class="rv-hint hide" id="rvHint">리포트를 열어 맨 아래 <b>'검수 완료 후 회신'</b>에서 결과를 전송해 주세요.<br><a href="#" id="rvReopen" target="_blank" rel="noopener">검수 리포트 열기 →</a></div>
     </div>
 
     <!-- ══ A1 프로그램 설치 ══ -->
@@ -1386,7 +1448,67 @@ function togLock(el,key){
   save(); clearErrs(); renderBottom();
   const stamp=el.querySelector('.lock-stamp');
   if(stamp && S.locks[key]){ stamp.textContent=fmtStamp(S.locks[key]); stamp.classList.remove('hide'); }
+  if(typeof rvRender==='function') rvRender();
 }
+/* ═══ 메뉴 검수: 검수 리포트를 열어야 체크할 수 있게 ═══
+   - 검수 전 매장(c=1 아님)은 '검수 리포트 열기'를 누르기 전엔 체크 불가 → 안내 문구
+   - 리포트에서 회신 후 넘어온 경우(from=review)는 기존처럼 자동 체크 (togLock 직접 호출) */
+function rvGateOn(){ return qs.get('c')!=='1'; }
+function menuCheck(el,key){
+  if(el.classList.contains('on') || !rvGateOn()){ togLock(el,key); return; }   // 검수 완료 매장(c=1)은 바로 체크
+  clearErrs(); const h=document.getElementById('rvHint'); if(h) h.classList.add('hide');
+  document.getElementById('rvAsk').classList.remove('hide');                    // 확인 창 띄우기
+}
+function rvClose(){ const m=document.getElementById('rvAsk'); if(m) m.classList.add('hide'); }
+function rvYes(){
+  rvClose();
+  if(!S.reviewOpenedAt){                                                          // 리포트를 연 적이 없으면 넘어가지 않음
+    showErr('a0Err');
+    const a=document.getElementById('reviewLinkFull'); if(a) a.scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  const chk=document.getElementById('chk-menu');
+  if(chk && !chk.classList.contains('on')) togLock(chk,'menuVerified');
+  rvRender();
+}
+function rvNo(){
+  rvClose();
+  const h=document.getElementById('rvHint'); if(h) h.classList.remove('hide');
+  const re=document.getElementById('rvReopen'), a=document.getElementById('reviewLinkFull');
+  if(re && a) re.href=a.href;
+}
+function rvRender(){
+  const done=document.getElementById('rvDoneBox'), chk=document.getElementById('chk-menu');
+  if(!done || !chk) return;
+  const on=!!(S.checks && S.checks.menuVerified);
+  if(!rvGateOn()){ done.classList.add('hide'); chk.classList.remove('hide'); return; }   // c=1: 기존 체크박스
+  chk.classList.toggle('hide', on);          // 확인 전: 체크박스 / 확인 후: 완료 카드
+  done.classList.toggle('hide', !on);
+  if(on){
+    document.getElementById('rvDoneAt').textContent = S.locks && S.locks.menuVerified ? fmtStamp(S.locks.menuVerified) : '';
+    const h=document.getElementById('rvHint'); if(h) h.classList.add('hide');
+  }
+}
+(function(){
+  /* 리포트 버튼을 누른 시각 기록 */
+  document.addEventListener('click',function(e){
+    const a=e.target.closest && e.target.closest('#reviewLinkFull,#rvReopen');
+    if(!a) return;
+    S.reviewOpenedAt=S.reviewOpenedAt||new Date().toISOString(); save(); clearErrs();
+  },true);
+  /* 다른 탭(리포트에서 회신 후 넘어온 탭)에서 검수 완료되면 이 탭도 반영 */
+  window.addEventListener('storage',function(e){
+    if(e.key!==KEY || !e.newValue) return;
+    try{
+      const o=JSON.parse(e.newValue);
+      if(o.checks && o.checks.menuVerified && !(S.checks&&S.checks.menuVerified)){
+        S.checks=S.checks||{}; S.locks=S.locks||{};
+        S.checks.menuVerified=true; S.locks.menuVerified=(o.locks&&o.locks.menuVerified)||new Date().toISOString();
+        applyLocks(); renderBottom(); rvRender();
+      }
+    }catch(err){}
+  });
+})();
 function applyChecks(){
   document.querySelectorAll('.check-item:not(.lockable)').forEach(el=>{
     const m=(el.getAttribute('onclick')||'').match(/'([^']+)'\s*\)/);
@@ -1449,6 +1571,7 @@ function payload(){
     checks:S.checks,
     menuVerifiedFirstAt:(S.locks&&S.locks.menuVerified)||null,
     menuVerifiedNow:!!(S.checks&&S.checks.menuVerified),
+    reviewOpenedAt:S.reviewOpenedAt||null,
     reviewDone: qs.get('c')==='1'
   };
 }
@@ -1530,6 +1653,7 @@ function applyStoreName(name){
     const e=document.getElementById('a0Err'); if(e) e.textContent='수정 필요한 메뉴가 없는지 확인 후 체크해 주세요.';
   }
   applyChecks(); applyLocks();
+  if(typeof rvRender==='function') rvRender();
   updateUI();
 
   /* 개발 확인용: ?dev=1 이면 저장된 진행을 무시하고 항상 첫 화면부터 */
@@ -1679,7 +1803,7 @@ function applyStoreName(name){
     if(d.when && !S.when) S.when=d.when;                        // 통화 희망 시간도 불러옴
     const wasDone = d.status==='완료';                           // 이미 모두 완료한 매장
     if(wasDone) S.finishedAt=S.finishedAt||now;
-    save(); applyChecks(); applyLocks();
+    save(); applyChecks(); applyLocks(); if(typeof rvRender==="function") rvRender();
     const next=FLOW[upto+1];
     if(wasDone){ renderDone(); show('done',false); }
     else show(next?next.id:FLOW[upto].id,false);
