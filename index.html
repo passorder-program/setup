@@ -257,6 +257,37 @@ pre.payload{background:#FAFAFA;border:1px solid #f0f0f0;border-radius:10px;paddi
 .rv-modal.hide{display:none}
 .rv-modal .rv-confirm{width:100%;max-width:420px;margin:0;box-shadow:0 12px 32px rgba(0,0,0,.18)}
 .rv-mock-done{margin-top:8px;font-size:12.5px;font-weight:800;color:#1a8a4a;text-align:center}
+
+/* ═══ 양도양수 모드 (t=y) ═══ */
+.t-only{display:none}
+body.transfer .t-only{display:block}
+body.transfer .t-hide{display:none!important}
+.t-q{font-size:15px;font-weight:800;color:#00294B;margin:22px 0 10px;letter-spacing:-.3px}
+.t-q .n{display:inline-flex;width:20px;height:20px;border-radius:50%;background:#00294B;color:#fff;font-size:11.5px;align-items:center;justify-content:center;margin-right:6px;vertical-align:1px}
+.t-reward{border:1.5px solid #eee;border-radius:14px;background:#FAFAFA;padding:6px 16px;margin-bottom:10px}
+.t-reward-row{display:flex;gap:12px;padding:9px 0;border-top:1px solid #eee;font-size:14px;line-height:1.5}
+.t-reward-row:first-child{border-top:none}
+.t-reward-row .k{flex:0 0 42%;color:#777;font-weight:600;word-break:keep-all}
+.t-reward-row .v{flex:1;color:#222;font-weight:800;word-break:break-word}
+.t-reward-empty{font-size:13px;color:#888;line-height:1.6;padding:8px 0}
+.t-state{border-radius:14px;padding:14px 16px;margin:0 0 14px;font-size:13.5px;line-height:1.6;word-break:keep-all}
+.t-state.wait{background:#f6f7f9;color:#555}
+.t-state.no{background:#FFF6F0;border:1.5px solid #F3CDB5;color:#a2542a}
+.t-state.ok{background:#EEF8F1;border:1.5px solid #BFE3CB;color:#1d7a3e;display:flex;gap:10px;align-items:center}
+.t-state.ok .ico{flex:0 0 26px;height:26px;border-radius:50%;background:#16a34a;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.t-state b{font-weight:800}
+.t-btn{display:block;width:100%;padding:14px 16px;border-radius:12px;border:1.5px solid #00294B;background:#00294B;color:#fff;font-size:14.5px;font-weight:800;font-family:inherit;cursor:pointer;margin:0 0 10px}
+.t-btn.gh{background:#fff;color:#00294B}
+.t-btn:disabled{opacity:.55;cursor:wait}
+.t-link{font-size:13px;color:#888;text-decoration:underline;cursor:pointer;background:none;border:none;font-family:inherit;padding:4px 0;margin:0 0 12px}
+.t-note{width:100%;min-height:72px;border:1.5px solid #eee;border-radius:12px;padding:10px 12px;font-size:14px;font-family:inherit;resize:vertical;margin:0 0 10px}
+.t-mock{display:flex;align-items:center;gap:8px;margin-top:8px;padding:8px 10px;background:#fff;border:1px solid #e3e3e3;border-radius:8px;font-size:12px;color:#555}
+.t-mock .t-mbtn{flex:0 0 auto;padding:3px 8px;border-radius:6px;background:#00294B;color:#fff;font-weight:800;font-size:11.5px;white-space:nowrap}
+.t-mock .t-mbtn.old{background:#EF6820}
+.t-mock .nm{font-weight:700;color:#222}
+.t-mock .op{color:#16a34a;font-weight:800}
+.t-sub-card{border:1.5px solid #eee;border-radius:14px;padding:14px 16px 4px;margin:4px 0 14px;background:#fff}
+.t-sub-card h5{font-size:14px;font-weight:800;color:#00294B;margin-bottom:8px}
 </style>
 <style>.guide{border:1px solid #e1e7ed;border-radius:20px;background:#fff;overflow:hidden;margin:18px 0 22px;box-shadow:0 6px 22px #00294b08}
 .guide-heading{padding:15px 16px 12px;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -524,6 +555,206 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="rv-hint hide" id="rvHint">리포트를 열어 맨 아래 <b>'검수 완료 후 회신'</b>에서 결과를 전송해 주세요.<br><a href="#" id="rvReopen" target="_blank" rel="noopener">검수 리포트 열기 →</a></div>
     </div>
 
+
+    <!-- ══ T0 양도양수 안내 확인 (t=y) ══ -->
+    <div class="screen" id="t0">
+      <div class="page-hero">
+        <div class="page-title">먼저 <em>양도양수 안내</em>를<br>확인해 주세요</div>
+        <div class="page-sub">이관 내용과 적립 설정이 정리된 안내예요. 안내 맨 아래 <b>확인 완료</b>를 눌러주셔야 다음 단계로 넘어갈 수 있어요.</div>
+      </div>
+
+      <a class="link-btn cta" id="tReportLink" href="#" target="_blank" rel="noopener"><span>양도양수 안내 열기</span><span class="arw">→</span></a>
+
+      <div class="rv-card">
+        <div class="rv-card-title">안내에서 이렇게 해주세요</div>
+        <div class="rv-step"><div class="rv-num">1</div><div>
+          <div class="rv-step-t">끝까지 읽기</div>
+          <div class="rv-step-s">이관 일자, 로그인 방법, <b>현재 매장 적립 설정</b>, 메뉴·매장 유의 사항을 확인해 주세요.</div></div></div>
+        <div class="rv-step"><div class="rv-num">2</div><div>
+          <div class="rv-step-t">맨 아래 확인 완료</div>
+          <div class="rv-step-s">'안내 사항을 모두 확인하셨나요?'에서 <b>✓ 확인 완료</b>를 눌러주세요.</div></div></div>
+        <div class="rv-mock" aria-hidden="true">
+          <div class="rv-mock-cap">안내 맨 아래 화면</div>
+          <div class="rv-mock-opts"><div class="rv-opt">💬 문의하기</div><div class="rv-opt">✓ 확인 완료</div></div>
+          <div class="rv-mock-done">✓ 확인 회신이 완료되었습니다.</div>
+        </div>
+      </div>
+
+      <div id="tRepBox"></div>
+      <div class="err" id="t0RepErr">먼저 '양도양수 안내 열기'를 눌러 안내를 확인해 주세요.</div>
+
+      <div id="tKeyChecks" class="hide">
+        <div class="section-label">한 번 더 확인해 주세요</div>
+
+        <div class="t-q"><span class="n">1</span>현재 매장 적립 설정이 맞나요?</div>
+        <div class="t-reward" id="tReward"><div class="t-reward-empty">안내의 <b>4. 현재 매장 적립 설정</b>을 봐주세요.</div></div>
+        <div class="sel-card" id="tRw-same" onclick="tPick('reward','same')"><div class="sel-radio"></div>
+          <div><div class="sel-title">매장 적립 기준과 같아요</div></div></div>
+        <div class="sel-card" id="tRw-diff" onclick="tPick('reward','diff')"><div class="sel-radio"></div>
+          <div><div class="sel-title">달라요</div><div class="sel-sub">담당자가 확인 후 바로잡아 드려요</div></div></div>
+        <textarea class="t-note hide" id="tRewardNote" placeholder="어떻게 다른지 적어주세요 (선택)&#10;예) 쿠폰 금액은 2,000원이 아니라 1,500원이에요" oninput="tNote('rewardNote',this.value)"></textarea>
+
+        <div class="t-q"><span class="n">2</span>메뉴와 가격을 확인하셨나요?</div>
+        <div class="page-sub" style="margin-bottom:10px">고객용 패스오더 앱에서 우리 매장을 검색해 메뉴·옵션·가격을 확인해 주세요. 프랜차이즈 매장은 표본 메뉴로 바뀌었을 수 있어요.</div>
+        <div class="sel-card" id="tMn-ok" onclick="tPick('menu','ok')"><div class="sel-radio"></div>
+          <div><div class="sel-title">확인했어요, 맞아요</div></div></div>
+        <div class="sel-card" id="tMn-diff" onclick="tPick('menu','diff')"><div class="sel-radio"></div>
+          <div><div class="sel-title">다른 메뉴·가격이 있어요</div><div class="sel-sub">담당자가 확인 후 수정해 드려요</div></div></div>
+        <textarea class="t-note hide" id="tMenuNote" placeholder="다른 메뉴를 적어주세요 (선택)&#10;예) 딸기라떼 3,500원 → 3,800원" oninput="tNote('menuNote',this.value)"></textarea>
+
+        <div class="t-q"><span class="n">3</span>계정과 정산</div>
+        <div class="check-item" id="tAcct" onclick="tTog(this,'account')"><div class="chk"></div><div class="check-body">
+          <div class="check-label">이관 뒤에는 <b>제 계정으로 로그인</b>해야 매출이 저에게 정산된다는 점을 확인했어요</div>
+          <div class="check-sub">전 사장님 계정으로 받은 주문은 전 사장님께 정산되고, 나중에 바꾸기 어려워요.</div></div></div>
+      </div>
+      <div class="err" id="t0Err">위 세 가지를 모두 확인해 주세요.</div>
+    </div>
+
+    <!-- ══ T1 프로그램 확인 · 로그아웃 (t=y) ══ -->
+    <div class="screen" id="t1">
+      <div class="page-hero">
+        <div class="page-title">포스기의 <em>패스오더 프로그램</em>을<br>확인해 주세요</div>
+        <div class="page-sub">전 사장님이 쓰시던 프로그램이 있으면 로그아웃부터, 없으면 설치부터 안내해 드려요.</div>
+      </div>
+      <div class="section-label">포스기에 패스오더 점주용 프로그램이 있나요?</div>
+      <div class="sel-card" id="tPg-yes" onclick="tPick('program','yes')"><div class="sel-radio"></div>
+        <div><div class="sel-title">있어요</div><div class="sel-sub">켜져 있거나, 바탕화면에 패스오더 점주용 아이콘이 있어요</div></div></div>
+      <div class="sel-card" id="tPg-no" onclick="tPick('program','no')"><div class="sel-radio"></div>
+        <div><div class="sel-title">없어요</div><div class="sel-sub">포스기를 바꿨거나 프로그램이 지워졌어요</div></div></div>
+      <div class="sel-card" id="tPg-unknown" onclick="tPick('program','unknown')"><div class="sel-radio"></div>
+        <div><div class="sel-title">잘 모르겠어요</div></div></div>
+
+      <div class="info-box hide" id="tPgUnknown"><div class="ico">!</div><div class="txt">바탕화면과 화면 아래 작업표시줄에서 <b>패스오더(점주용)</b> 아이콘을 찾아보세요. 찾으면 '있어요', 없으면 '없어요'를 골라주세요.</div></div>
+      <div class="info-box blue hide" id="tPgNo"><div class="ico">i</div><div class="txt">다음 단계부터 <b>설치 → 사장님 계정 로그인 → 프린터 설정</b> 순서로 안내해 드려요. 새로 설치하면 로그아웃은 필요 없어요.</div></div>
+
+      <div id="tPgYes" class="hide">
+        <div class="section-label">프로그램을 켜고, 화면 왼쪽 맨 위를 봐주세요</div>
+        <div class="sel-card" id="tVr-new" onclick="tPick('ver','new')"><div class="sel-radio"></div>
+          <div style="flex:1"><div class="sel-title">줄 세 개(☰) 메뉴 버튼이 보여요</div>
+            <div class="t-mock"><span class="t-mbtn">☰</span><span class="nm">우리 매장</span><span class="op">● 영업중</span></div></div></div>
+        <div class="sel-card" id="tVr-old" onclick="tPick('ver','old')"><div class="sel-radio"></div>
+          <div style="flex:1"><div class="sel-title">'매장 닫기' 버튼이 보여요</div>
+            <div class="t-mock"><span class="t-mbtn old">🏠 매장 닫기</span><span class="nm">우리 매장</span><span class="op">영업중</span></div></div></div>
+
+        <div id="tLogoutNew" class="hide">
+          <div class="section-label">전 사장님 계정에서 로그아웃해 주세요</div>
+          <ol class="howto">
+            <li>화면 왼쪽 맨 위 <span class="key">☰ 메뉴</span>를 누릅니다.</li>
+            <li>메뉴 화면 오른쪽 위, 버전 옆의 <span class="key">로그아웃</span>을 누릅니다.</li>
+          </ol>
+        </div>
+        <div id="tLogoutOld" class="hide">
+          <div class="section-label">전 사장님 계정에서 로그아웃해 주세요</div>
+          <ol class="howto">
+            <li>화면 왼쪽 맨 아래 <span class="key">설정</span>을 누릅니다.</li>
+            <li>설정 창 오른쪽 위 회색 <span class="key">로그아웃</span>을 누릅니다.</li>
+          </ol>
+        </div>
+        <div id="tLogoutChk" class="hide">
+          <div class="warn-box"><div class="warn-head"><span class="warn-ico">!</span>꼭 로그아웃해 주세요</div>
+            <div class="warn-b">전 사장님 계정으로 주문을 받으면 매출이 전 사장님께 정산되고, 나중에 바꾸기 어려워요.</div></div>
+          <div class="check-item" id="tLogout" onclick="tTog(this,'logout')"><div class="chk"></div><div class="check-body">
+            <div class="check-label">로그아웃했고, 로그인 화면이 나왔어요</div></div></div>
+        </div>
+      </div>
+      <div class="err" id="t1Err">프로그램이 있는지 고르고, 로그아웃까지 확인해 주세요.</div>
+    </div>
+
+    <!-- ══ T3 매장 확인 · 영업시간 (t=y) ══ -->
+    <div class="screen" id="t3">
+      <div class="page-hero">
+        <div class="page-title"><em>매장 정보</em>가 맞는지<br>확인해 주세요</div>
+        <div class="page-sub">로그인하면 화면 위쪽에 매장 이름이 나와요. 영업중인지, 영업시간이 맞는지도 봐주세요.</div>
+      </div>
+
+      <div class="check-item" id="tNameChk" onclick="tTog(this,'name')"><div class="chk"></div><div class="check-body">
+        <div class="check-label" id="tNameLbl">화면 위쪽 매장 이름이 우리 매장으로 나와요</div>
+        <div class="check-sub">전 사장님 매장 정보가 보이면 아래 '도움 요청'을 눌러주세요.</div></div></div>
+
+      <div class="section-label">매장이 열려 있는지 확인해 주세요</div>
+      <ol class="howto t-ver-new">
+        <li>매장 이름 옆이 <b>● 일시정지</b>면 왼쪽 맨 아래 <span class="key">매장열기</span>를 누릅니다.</li>
+        <li>일시정지 해제 창에서 <span class="key">확인</span>을 누릅니다.</li>
+      </ol>
+      <ol class="howto t-ver-old hide">
+        <li>매장 이름 아래 <span class="key">새로고침</span> 옆에 <b>영업중</b>이라고 나오는지 봅니다.</li>
+        <li>'영업종료'나 '일시정지'면 왼쪽 맨 위 <span class="key">매장 열기</span>를 누릅니다.</li>
+      </ol>
+      <div class="check-item" id="tOpenChk" onclick="tTog(this,'open')"><div class="chk"></div><div class="check-body">
+        <div class="check-label">매장 이름 옆이 '영업중'으로 되어 있어요</div></div></div>
+
+      <div class="section-label">영업시간이 사장님 운영 시간과 같나요?</div>
+      <div class="page-sub" style="margin-bottom:10px">전 사장님이 넣어두신 영업시간이 그대로 들어가 있어요.</div>
+      <div class="t-sub-card">
+        <h5>영업시간 보는 곳</h5>
+        <ol class="howto t-ver-new">
+          <li><span class="key">☰ 메뉴</span> → <b>매장 관리</b> → <span class="key">영업시간 설정</span></li>
+        </ol>
+        <ol class="howto t-ver-old hide">
+          <li>왼쪽 맨 아래 <span class="key">설정</span> → <span class="key">시스템설정</span> 탭 → 주황색 <span class="key">영업시간 설정</span></li>
+        </ol>
+      </div>
+      <div class="sel-card" id="tHr-same" onclick="tPick('hours','same')"><div class="sel-radio"></div>
+        <div><div class="sel-title">같아요</div></div></div>
+      <div class="sel-card" id="tHr-diff" onclick="tPick('hours','diff')"><div class="sel-radio"></div>
+        <div><div class="sel-title">달라서 고칠게요</div></div></div>
+      <div id="tHoursFix" class="hide">
+        <ol class="howto t-ver-new">
+          <li>영업시간 설정 화면 오른쪽 위 <span class="key">수정</span>을 누릅니다.</li>
+          <li><span class="key">요일별</span>·<span class="key">평일/주말</span>·<span class="key">매일</span> 중 고르고 시작·종료 시간을 바꿉니다.</li>
+          <li>쉬는 날은 휴무를 켜고, 아래 <span class="key">저장</span>을 꼭 누릅니다.</li>
+          <li>정기 휴무일은 <span class="key">☰ 메뉴</span> → <b>매장 관리</b> → <span class="key">휴무일 설정</span>에서 바꿉니다.</li>
+        </ol>
+        <ol class="howto t-ver-old hide">
+          <li>요일별로 여는 시간과 닫는 시간을 넣고 <span class="key">저장</span>을 누릅니다.</li>
+          <li>휴무일은 시스템설정 탭의 영업시간 설정 바로 위 <span class="key">휴무일 설정</span>에서 바꿉니다.</li>
+        </ol>
+        <div class="check-item" id="tHoursChk" onclick="tTog(this,'hoursFixed')"><div class="chk"></div><div class="check-body">
+          <div class="check-label">영업시간을 고치고 저장했어요</div></div></div>
+      </div>
+      <div class="err" id="t3Err">매장 이름·영업중·영업시간을 모두 확인해 주세요.</div>
+    </div>
+
+    <!-- ══ T4 사용법 고르기 (t=y) ══ -->
+    <div class="screen" id="t4">
+      <div class="page-hero">
+        <div class="page-title"><em>사용법</em> 안내가<br>필요하신가요?</div>
+        <div class="page-sub">전 사장님께 이미 배우셨다면 넘어가셔도 돼요.</div>
+      </div>
+      <div class="sel-card" id="tUs-skip" onclick="tPick('usage','skip')"><div class="sel-radio"></div>
+        <div><div class="sel-title">이미 알고 있어요, 넘어갈게요</div></div></div>
+      <div class="sel-card" id="tUs-need" onclick="tPick('usage','need')"><div class="sel-radio"></div>
+        <div><div class="sel-title">안내가 필요해요</div></div></div>
+
+      <div id="tUsageNew" class="hide">
+        <div class="section-label">보실 안내를 골라주세요</div>
+        <div class="check-item" id="tU-b1" onclick="tUsageTog(this,'b1')"><div class="chk"></div><div class="check-body">
+          <div class="check-label">주문 접수 방법</div><div class="check-sub">접수 → 조리 완료 → 수령 완료</div></div></div>
+        <div class="check-item" id="tU-b2" onclick="tUsageTog(this,'b2')"><div class="chk"></div><div class="check-body">
+          <div class="check-label">핵심 기능</div><div class="check-sub">최소 수령시간 · 매장 닫기 · 주문 취소 · 스토리</div></div></div>
+        <div class="check-item" id="tU-b3" onclick="tUsageTog(this,'b3')"><div class="chk"></div><div class="check-body">
+          <div class="check-label">사장님 페이지</div><div class="check-sub">메뉴 품절·숨김 · 정산내역 · 부가세 자료</div></div></div>
+      </div>
+
+      <div id="tUsageOld" class="hide">
+        <div class="t-sub-card"><h5>주문 받기</h5><ol class="howto">
+          <li>주문이 오면 소리가 나면서 왼쪽 위 <b>주문</b> 칸에 떠요.</li>
+          <li><span class="key">주문 접수하기</span>를 <b>3분 안에</b> 눌러주세요. 지나면 자동 취소돼요.</li>
+          <li>음료를 다 만들면 <span class="key">조리 완료</span>, 손님이 가져가면 <span class="key">수령 완료</span>를 눌러요.</li></ol></div>
+        <div class="t-sub-card"><h5>자주 쓰는 기능</h5><ol class="howto">
+          <li><b>최소 수령시간</b>: 화면 위쪽 주황색 줄의 점(지금·5분·10분…)을 눌러 바꿔요. 바쁠 때 늘려주세요.</li>
+          <li><b>잠시 주문 멈추기</b>: 왼쪽 맨 위 <span class="key">매장 닫기</span> → 시간 고르고 완료.</li>
+          <li><b>주문 취소</b>: 주문 칸 아래 <span class="key">지난주문</span>에서 취소할 주문을 눌러 취소해요.</li>
+          <li><b>품절·숨김</b>: 지난주문 옆 <span class="key">메뉴</span>에서 바꿔요.</li>
+          <li><b>매출·정산</b>: <span class="key">매장 관리</span> → 사장님 페이지 바로가기(또는 QR).</li></ol></div>
+        <div class="t-sub-card"><h5>매번 로그인하기 번거로우면</h5><ol class="howto">
+          <li>왼쪽 맨 아래 <span class="key">설정</span> → 맨 오른쪽 <span class="key">기타설정</span>에서 <b>자동로그인</b>을 켜두세요.</li></ol></div>
+        <div class="check-item" id="tOldUsageChk" onclick="tTog(this,'oldUsage')"><div class="chk"></div><div class="check-body">
+          <div class="check-label">사용법을 확인했어요</div></div></div>
+      </div>
+      <div class="err" id="t4Err">하나를 골라주세요.</div>
+    </div>
+
     <!-- ══ A1 프로그램 설치 ══ -->
     <div class="screen" id="a1">
       <div class="page-hero" id="a1Pick">
@@ -616,6 +847,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div class="page-title">사장님 계정으로<br><em>로그인</em>해 주세요</div>
         <div class="page-sub">별도로 계정을 만드신 적이 없다면 아래 정보로 로그인하시면 됩니다.</div>
       </div>
+      <div class="info-box t-only" id="tA2Note"><div class="ico">!</div><div class="txt"><b>전 사장님 계정이 아닌 사장님 계정</b>으로 로그인해 주세요. 아이디는 사장님 사업자 등록번호예요. 로그인이 안 되면 아래 '상호를 변경하셨나요?'처럼 <b>사업자번호 뒤에 0</b>을 붙여 넣어보세요.</div></div>
 
       <div class="acct">
         <div class="acct-row">
@@ -1008,7 +1240,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 /* ═══════════════════════════════════════════════════════
    화면 구성
    ═══════════════════════════════════════════════════════ */
-const FLOW = [
+/* 양도양수 모드: 링크에 t=y (전 점주 매장을 이어받은 매장) */
+const TRANSFER = new URLSearchParams(location.search).get('t')==='y';
+const FLOW_INSTALL = [
   {id:'a0', part:0, title:'메뉴 검수',      label:'메뉴 검수'},
   {id:'a1', part:0, title:'프로그램 설치',  label:'프로그램 설치'},
   {id:'a2', part:0, title:'계정 로그인',    label:'계정 로그인'},
@@ -1021,9 +1255,24 @@ const FLOW = [
   {id:'c3', part:2, title:'통화 시간',      label:'통화 가능 시간'},
   {id:'c2', part:2, title:'홍보물 비치',    label:'홍보물 비치'}
 ];
-const PART_NAME  = ['준비','사용법','마무리'];
+/* 양도양수 화면 순서 — 프로그램이 없으면 설치·프린터, 사용법을 고르면 그 화면이 끼어듦 (tBuildFlow) */
+const T_STEP = {
+  t0:{id:'t0', part:0, title:'양도양수 안내',   label:'안내 확인'},
+  t1:{id:'t1', part:1, title:'프로그램 확인',   label:'프로그램 확인'},
+  a1:{id:'a1', part:1, title:'프로그램 설치',   label:'프로그램 설치'},
+  a2:{id:'a2', part:1, title:'계정 로그인',     label:'계정 로그인'},
+  a4:{id:'a4', part:1, title:'프린터 설정',     label:'프린터 설정'},
+  t3:{id:'t3', part:1, title:'매장 확인',       label:'매장 확인'},
+  t4:{id:'t4', part:2, title:'사용법',          label:'사용법 선택'},
+  b1:{id:'b1', part:2, title:'주문 접수 방법',  label:'주문 접수 방법'},
+  b2:{id:'b2', part:2, title:'핵심 기능',       label:'핵심 기능'},
+  b3:{id:'b3', part:2, title:'사장님 페이지',   label:'사장님 페이지'},
+  c3:{id:'c3', part:2, title:'통화 시간',       label:'통화 가능 시간'}
+};
+let FLOW = TRANSFER ? [T_STEP.t0,T_STEP.t1,T_STEP.a2,T_STEP.t3,T_STEP.t4,T_STEP.c3] : FLOW_INSTALL;
+const PART_NAME  = TRANSFER ? ['확인','계정 전환','사용법'] : ['준비','사용법','마무리'];
 const PART_CLASS = ['prep','use','fin'];
-const PART_COUNT = [5,3,3];
+let PART_COUNT = TRANSFER ? [1,3,2] : [5,3,3];
 
 /* 화면별 '어느 부분이 막혔는지' 선택지 */
 const ITEMS = {
@@ -1036,25 +1285,30 @@ const ITEMS = {
   b2: ['최소 수령시간','매장 닫기','지난 주문·결제 취소','스토리'],
   b3: ['사장님 페이지 접속','메뉴 관리','정산내역·부가세'],
   c1: ['테스트 주문 넣기','알림 소리','주문서 출력'],
-  c2: ['홍보물 수령','사진 전달']
+  c2: ['홍보물 수령','사진 전달'],
+  t0: ['안내가 안 열려요','확인 완료가 안 눌려요','적립 설정이 달라요','메뉴·가격이 달라요'],
+  t1: ['어떤 화면인지 모르겠어요','로그아웃 버튼을 못 찾겠어요','프로그램이 없어요'],
+  t3: ['매장 이름이 달라요','영업중으로 안 바뀌어요','영업시간 설정'],
+  t4: ['주문 접수','기능 위치']
 };
 const REASONS = ['화면에 그 메뉴가 안 보여요','어떻게 하는지 모르겠어요','해봤는데 안 돼요'];
 
 /* ═══ 상태 ═══ */
 const qs=new URLSearchParams(location.search);
 /* 매장(식별자)마다 따로 저장해서 테스트 기록이 섞이지 않도록 */
-const KEY=(qs.get('preview')==='1'?'po-guide-preview':'po-usage-v1') + (qs.get('s') ? ':'+qs.get('s') : '');
+const KEY=(qs.get('preview')==='1'?'po-guide-preview':(TRANSFER?'po-transfer-v1':'po-usage-v1')) + (qs.get('s') ? ':'+qs.get('s') : '');
 let S=loadState(), cur='intro', hist=[];
 
 function loadState(){
   let base={store:{name:qs.get('n')||'',code:qs.get('s')||''},mode:null,steps:{},
-            hours:{},print:{},when:null,checks:{},locks:{},startedAt:null,finishedAt:null};
+            hours:{},print:{},when:null,checks:{},locks:{},startedAt:null,finishedAt:null,t:{}};
   try{const r=localStorage.getItem(KEY); if(r){base=Object.assign(base,JSON.parse(r));}}catch(e){}
   /* URL에 식별자·매장명이 있으면 저장된 값보다 우선 */
   if(qs.get('s')) base.store = Object.assign({}, base.store, {code: qs.get('s')});
   if(qs.get('n')) base.store = Object.assign({}, base.store, {name: qs.get('n')});
   /* 최초 열람 시각: 페이지를 처음 연 순간 */
   if(!base.firstSeenAt) base.firstSeenAt = new Date().toISOString();
+  base.t = base.t || {};
   return base;
 }
 /* ═══════════════════════════════════════════════════════
@@ -1175,6 +1429,7 @@ function isReady(id){
   if(id==='c3' && !S.when) return false;
   if(id==='a0' && !(S.checks&&S.checks.menuVerified)) return false;
   if(id==='a1' && !S.device) return false;
+  if(TRANSFER && /^t\d$/.test(id)) return tReady(id);
   const boxes=[...scr.querySelectorAll('.check-item')].filter(b=>!b.closest('.hide'));
   return !boxes.some(b=>!b.classList.contains('on'));
 }
@@ -1193,13 +1448,14 @@ function startFlow(){
 
 function nextStep(){
   if(!validate(cur)) return;
-  S.steps[cur]={status:'done',at:new Date().toISOString()};
+  S.steps[cur]=(TRANSFER && typeof tStepResult==='function' && tStepResult(cur)) || {status:'done',at:new Date().toISOString()};
   save();
   const i=idx(cur);
   if(i===FLOW.length-1){ finish(); } else { show(FLOW[i+1].id); }
 }
 
 function validate(id){
+  if(TRANSFER && /^t\d$/.test(id)){ if(!tReady(id)){ tShowErr(id); return false; } return true; }
   if(id==='a0'){
     if(!(S.checks && S.checks.menuVerified)){ showErr('a0Err'); return false; }
   }
@@ -1351,7 +1607,7 @@ function renderDone(){
   const whenTxt = S.when ? `<br>담당자가 <b>${S.when}</b>에 연락드릴 예정입니다.` : '';
   document.getElementById('doneSub').innerHTML = (stuck.length
     ? '도움 요청 주신 부분은 담당자 확인 후 연락드리겠습니다.'
-    : '홍보물 비치 사진을 보내주시면 도입이 완료됩니다.') + whenTxt;
+    : (TRANSFER ? '이제 사장님 계정으로 주문을 받으실 수 있어요.<br>궁금하신 점은 패스오더(사장님) 채널로 남겨주세요.' : '홍보물 비치 사진을 보내주시면 도입이 완료됩니다.')) + whenTxt;
   const recapLabel = document.getElementById('recapLabel');
   const recapBox = document.getElementById('recap');
   if(stuck.length){
@@ -1549,7 +1805,8 @@ function payload(){
   const lastDone=FLOW.filter(f=>S.steps[f.id]).slice(-1)[0];
   return {
     storeName:S.store.name, storeCode:S.store.code,
-    menuType:qs.get('c')==='1'?'검수완료':'검수전',
+    menuType:TRANSFER?'양도양수':(qs.get('c')==='1'?'검수완료':'검수전'),
+    flow:TRANSFER?'양도양수':'설치',
     device:S.device||null,
     mode:S.mode, openedAt:S.firstSeenAt||S.startedAt, startedAt:S.startedAt, finishedAt:S.finishedAt,
     status: !S.startedAt ? '열람만'
@@ -1572,7 +1829,14 @@ function payload(){
     menuVerifiedFirstAt:(S.locks&&S.locks.menuVerified)||null,
     menuVerifiedNow:!!(S.checks&&S.checks.menuVerified),
     reviewOpenedAt:S.reviewOpenedAt||null,
-    reviewDone: qs.get('c')==='1'
+    reviewDone: qs.get('c')==='1',
+    transfer: TRANSFER ? {
+      reportOk: !!S.t.reportOk, reportVia: S.t.reportVia||null, reportAt: S.t.reportAt||null, reportOpenedAt: S.t.reportOpenedAt||null,
+      reward: S.t.reward||null, rewardNote: S.t.rewardNote||'', menu: S.t.menu||null, menuNote: S.t.menuNote||'',
+      account: !!S.t.account, program: S.t.program||null, ver: S.t.ver||null, logout: !!S.t.logout,
+      name: !!S.t.name, open: !!S.t.open, hours: S.t.hours||null, hoursFixed: !!S.t.hoursFixed,
+      usage: S.t.usage||null, usageSteps: S.t.usageSteps||[]
+    } : null
   };
 }
 function startSelfAfterCall(){
@@ -1610,6 +1874,197 @@ window.addEventListener('pagehide', function(){
   }catch(e){}
 });
 
+
+/* ═══════════════════════════════════════════════════════
+   양도양수 모드 (t=y)
+   ═══════════════════════════════════════════════════════ */
+const T_REPORT_BASE = 'https://rough-firefly-c5c3.ksy-75f.workers.dev/?id=';
+function tReportUrl(){ const id=S.store.code||''; return (id && !/^TEST/i.test(id)) ? T_REPORT_BASE+encodeURIComponent(id) : ''; }
+
+/* 화면 순서 다시 만들기 (프로그램 유무 · 사용법 선택에 따라) */
+function tBuildFlow(){
+  if(!TRANSFER) return;
+  const ids=['t0','t1'];
+  if(S.t.program==='no') ids.push('a1');
+  ids.push('a2');
+  if(S.t.program==='no') ids.push('a4');
+  ids.push('t3','t4');
+  if(S.t.usage==='need' && S.t.ver!=='old') (S.t.usageSteps||[]).forEach(b=>ids.push(b));
+  ids.push('c3');                                   // 마지막: 통화 가능 시간 (담당자 프로모션 안내 전화)
+  FLOW = ids.map(i=>T_STEP[i]);
+  PART_COUNT = [0,1,2].map(p=>FLOW.filter(f=>f.part===p).length);
+}
+
+/* 선택형 질문 */
+function tPick(key,val){
+  S.t[key]=val;
+  if(key==='program'){
+    if(val==='no'){ S.t.ver='new'; S.t.logout=false; }        // 새로 설치하면 새 버전
+    else if(val==='yes' && S.t._prevProgram==='no'){ delete S.t.ver; }
+    S.t._prevProgram=val;
+  }
+  if(key==='ver'){ S.t.logout=false; const lg=document.getElementById('tLogout'); if(lg) lg.classList.remove('on'); }
+  if(key==='usage' && val==='need' && !(S.t.usageSteps||[]).length && S.t.ver!=='old') S.t.usageSteps=['b1','b2','b3'];
+  if(key==='hours' && val==='same') S.t.hoursFixed=false;
+  tBuildFlow(); save(); tRender(); clearErrs(); renderBottom();
+  if(key==='usage'){ updateUI(); }
+}
+function tTog(el,key){ S.t[key]=!S.t[key]; el.classList.toggle('on',!!S.t[key]); save(); clearErrs(); renderBottom(); }
+function tNote(key,val){ S.t[key]=val; save(); }
+function tUsageTog(el,b){
+  const a=S.t.usageSteps||[]; const i=a.indexOf(b);
+  if(i<0) a.push(b); else a.splice(i,1);
+  S.t.usageSteps=['b1','b2','b3'].filter(x=>a.indexOf(x)>-1);
+  tBuildFlow(); save(); tRender(); renderBottom(); updateUI();
+}
+
+/* 다음으로 넘어갈 수 있는지 */
+function tReady(id){
+  const t=S.t;
+  if(id==='t0') return !!(t.reportOk && t.reward && t.menu && t.account);
+  if(id==='t1') return t.program==='no' || (t.program==='yes' && !!t.ver && !!t.logout);
+  if(id==='t3') return !!(t.name && t.open && (t.hours==='same' || (t.hours==='diff' && t.hoursFixed)));
+  if(id==='t4') return t.usage==='skip' || (t.usage==='need' && (t.ver==='old' ? !!t.oldUsage : (t.usageSteps||[]).length>0));
+  return true;
+}
+function tShowErr(id){
+  if(id==='t0' && !S.t.reportOk){ showErr(S.t.reportOpenedAt ? 't0Err' : 't0RepErr'); return; }
+  showErr(id+'Err');
+}
+
+/* 화면 기록: 안내에서 적립·메뉴가 '달라요'면 도움 필요(담당자 확인)로 남기고 다음 단계는 계속 */
+function tStepResult(id){
+  if(id!=='t0') return null;
+  const items=[];
+  if(S.t.reward==='diff') items.push('적립 설정 다름');
+  if(S.t.menu==='diff') items.push('메뉴·가격 다름');
+  if(!items.length) return null;
+  S.callRequested=true;
+  return {status:'stuck', item:items.join('·'), reason:'담당자 확인 필요',
+          note:[S.t.rewardNote?('적립: '+S.t.rewardNote):'', S.t.menuNote?('메뉴: '+S.t.menuNote):''].filter(Boolean).join(' / '),
+          at:new Date().toISOString()};
+}
+
+/* 안내(리포트) 확인 — 시트의 '확인 완료' 기록으로 더블체크 */
+let tChecking=false;
+function tCheckReport(manual){
+  if(S.t.reportOk || tChecking) return;
+  if(manual && !S.t.reportOpenedAt){ showErr('t0RepErr'); const a=document.getElementById('tReportLink'); if(a) a.scrollIntoView({behavior:'smooth',block:'center'}); return; }
+  const sid=S.store.code;
+  if(!SYNC_ENDPOINT || !sid || /^TEST/i.test(sid)){                 // 미리보기·테스트: 기록 확인 불가 → 직접 확인
+    S.t.repError=true; save(); tRender(); return;
+  }
+  tChecking=true; tRender();
+  const ctl = ('AbortController' in window) ? new AbortController() : null;
+  const tm = setTimeout(()=>{ if(ctl) ctl.abort(); }, 12000);
+  fetch(SYNC_ENDPOINT+'?action=transferCheck&s='+encodeURIComponent(sid), ctl?{signal:ctl.signal}:{})
+    .then(r=>r.json()).then(d=>{
+      clearTimeout(tm); tChecking=false;
+      if(d && d.reward) S.t.rewardInfo=d.reward;
+      if(d && d.ok && d.confirmed){
+        S.t.reportOk=true; S.t.reportVia='기록'; S.t.reportAt=d.confirmedAt||new Date().toISOString();
+      } else if(d && d.ok){
+        if(manual) S.t.repMiss=(S.t.repMiss||0)+1;
+      } else { S.t.repError=true; }
+      save(); tRender(); renderBottom();
+    }).catch(()=>{ clearTimeout(tm); tChecking=false; S.t.repError=true; save(); tRender(); });
+}
+/* 기록 확인이 안 될 때(전송 실패·일시 오류): 직접 확인 → 시트에 '직접확인'으로 남김 */
+function tSelfConfirm(){
+  if(!S.t.reportOpenedAt){ showErr('t0RepErr'); return; }
+  S.t.reportOk=true; S.t.reportVia='직접확인'; S.t.reportAt=new Date().toISOString();
+  save(); tRender(); renderBottom();
+}
+/* 적립 설정 값만 미리 불러오기 (화면 표시용) */
+function tLoadReward(){
+  const sid=S.store.code;
+  if(S.t.rewardInfo || !SYNC_ENDPOINT || !sid || /^TEST/i.test(sid)) return;
+  fetch(SYNC_ENDPOINT+'?action=transferCheck&s='+encodeURIComponent(sid)).then(r=>r.json()).then(d=>{
+    if(d && d.reward){ S.t.rewardInfo=d.reward; }
+    if(d && d.ok && d.confirmed && S.t.reportOpenedAt && !S.t.reportOk){ S.t.reportOk=true; S.t.reportVia='기록'; S.t.reportAt=d.confirmedAt||new Date().toISOString(); }
+    save(); tRender(); renderBottom();
+  }).catch(()=>{});
+}
+
+function tEsc(v){ return String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function tSel(id,on){ const e=document.getElementById(id); if(e) e.classList.toggle('selected',!!on); }
+function tShow(id,on){ const e=document.getElementById(id); if(e) e.classList.toggle('hide',!on); }
+function tOn(id,on){ const e=document.getElementById(id); if(e) e.classList.toggle('on',!!on); }
+
+function tRender(){
+  if(!TRANSFER) return;
+  const t=S.t;
+  /* T0 */
+  const a=document.getElementById('tReportLink'); const url=tReportUrl();
+  if(a){ if(url){ a.href=url; } else { a.removeAttribute('href'); a.querySelector('span').textContent='양도양수 안내 열기 (미리보기)'; } }
+  const box=document.getElementById('tRepBox');
+  if(box){
+    if(t.reportOk){
+      const at=t.reportAt?fmtStamp(t.reportAt).replace(' 확인 완료',''):'';
+      box.innerHTML=`<div class="t-state ok"><div class="ico">✓</div><div><b>양도양수 안내 확인 완료</b><br><span style="font-size:12.5px">${tEsc(at)}${t.reportVia==='직접확인'?' · 직접 확인':''}</span></div></div>`;
+    } else if(tChecking){
+      box.innerHTML=`<div class="t-state wait">확인 완료 기록을 확인하고 있어요…</div>`;
+    } else {
+      let h='';
+      if(t.repError){
+        h+=`<div class="t-state no">지금은 확인 기록을 불러오지 못했어요. 안내 맨 아래 <b>✓ 확인 완료</b>를 누르셨다면 아래 버튼을 눌러주세요.</div>
+            <button class="t-btn" onclick="tSelfConfirm()">네, 확인 완료를 눌렀어요</button>`;
+      } else {
+        if(t.repMiss) h+=`<div class="t-state no">아직 <b>확인 완료</b>가 들어오지 않았어요. 안내를 다시 열어 맨 아래 <b>✓ 확인 완료</b>를 눌러주세요.</div>`;
+        h+=`<button class="t-btn" onclick="tCheckReport(true)">${t.repMiss?'다시 확인하기':'확인 완료를 눌렀어요'}</button>`;
+        if((t.repMiss||0)>=2) h+=`<button class="t-link" onclick="tSelfConfirm()">안내에서 '전송에 실패했어요'가 떠요 → 여기서 확인할게요</button>`;
+      }
+      box.innerHTML=h;
+    }
+  }
+  tShow('tKeyChecks', !!t.reportOk);
+  const rw=document.getElementById('tReward');
+  if(rw){
+    const info=t.rewardInfo;
+    if(info && info.rows && info.rows.length){
+      rw.innerHTML=info.rows.map(r=>`<div class="t-reward-row"><div class="k">${tEsc(r[0])}</div><div class="v">${tEsc(r[1])}</div></div>`).join('');
+    } else if(info && info.type==='none'){
+      rw.innerHTML=`<div class="t-reward-row"><div class="k">적립 유형</div><div class="v">적립 없음</div></div>`;
+    }
+  }
+  tSel('tRw-same',t.reward==='same'); tSel('tRw-diff',t.reward==='diff'); tShow('tRewardNote',t.reward==='diff');
+  tSel('tMn-ok',t.menu==='ok'); tSel('tMn-diff',t.menu==='diff'); tShow('tMenuNote',t.menu==='diff');
+  const rn=document.getElementById('tRewardNote'); if(rn && rn.value!==(t.rewardNote||'')) rn.value=t.rewardNote||'';
+  const mn=document.getElementById('tMenuNote'); if(mn && mn.value!==(t.menuNote||'')) mn.value=t.menuNote||'';
+  tOn('tAcct',t.account);
+  /* T1 */
+  ['yes','no','unknown'].forEach(v=>tSel('tPg-'+v,t.program===v));
+  tShow('tPgUnknown',t.program==='unknown'); tShow('tPgNo',t.program==='no'); tShow('tPgYes',t.program==='yes');
+  tSel('tVr-new',t.ver==='new' && t.program==='yes'); tSel('tVr-old',t.ver==='old');
+  tShow('tLogoutNew',t.program==='yes' && t.ver==='new'); tShow('tLogoutOld',t.program==='yes' && t.ver==='old');
+  tShow('tLogoutChk',t.program==='yes' && !!t.ver); tOn('tLogout',t.logout);
+  /* T3 */
+  const nl=document.getElementById('tNameLbl');
+  if(nl) nl.innerHTML = S.store.name ? `화면 위쪽 매장 이름이 <b>${tEsc(S.store.name)}</b>(으)로 나와요` : '화면 위쪽 매장 이름이 우리 매장으로 나와요';
+  tOn('tNameChk',t.name); tOn('tOpenChk',t.open);
+  tSel('tHr-same',t.hours==='same'); tSel('tHr-diff',t.hours==='diff'); tShow('tHoursFix',t.hours==='diff'); tOn('tHoursChk',t.hoursFixed);
+  const old=t.ver==='old';
+  document.querySelectorAll('.t-ver-new').forEach(e=>e.classList.toggle('hide',old));
+  document.querySelectorAll('.t-ver-old').forEach(e=>e.classList.toggle('hide',!old));
+  /* T4 */
+  tSel('tUs-skip',t.usage==='skip'); tSel('tUs-need',t.usage==='need');
+  tShow('tUsageNew',t.usage==='need' && !old); tShow('tUsageOld',t.usage==='need' && old);
+  ['b1','b2','b3'].forEach(b=>tOn('tU-'+b,(t.usageSteps||[]).indexOf(b)>-1));
+  tOn('tOldUsageChk',t.oldUsage);
+}
+
+/* 안내 버튼을 누른 시각 기록 */
+document.addEventListener('click',function(e){
+  const a=e.target.closest && e.target.closest('#tReportLink');
+  if(!a || !TRANSFER) return;
+  S.t.reportOpenedAt=S.t.reportOpenedAt||new Date().toISOString(); save(); clearErrs();
+},true);
+/* 안내를 보고 이 탭으로 돌아오면 자동으로 한 번 확인 */
+document.addEventListener('visibilitychange',function(){
+  if(!TRANSFER || document.hidden || cur!=='t0' || S.t.reportOk || !S.t.reportOpenedAt || S.t.repError) return;
+  tCheckReport(false);
+});
+
 /* ═══ 초기화 ═══ */
 function applyStoreName(name){
   S.store.name = name || '';
@@ -1618,15 +2073,16 @@ function applyStoreName(name){
   if(S.store.name){
     chip.textContent = S.store.name;
     chip.classList.remove('hide');
-    title.innerHTML = `사장님, <em>10분</em>이면<br>준비가 끝납니다`;
+    title.innerHTML = TRANSFER ? `사장님, <em>5분</em>이면<br>주문 받을 준비가 끝납니다` : `사장님, <em>10분</em>이면<br>준비가 끝납니다`;
   } else {
     chip.classList.add('hide');
-    title.innerHTML = `사장님, <em>10분</em>이면<br>준비가 끝납니다`;
+    title.innerHTML = TRANSFER ? `사장님, <em>5분</em>이면<br>주문 받을 준비가 끝납니다` : `사장님, <em>10분</em>이면<br>준비가 끝납니다`;
   }
   save();
 }
 
 (function init(){
+  if(TRANSFER){ document.body.classList.add('transfer'); tBuildFlow(); }
   applyStoreName(qs.get('n') || S.store.name);
   pickMode(S.mode || 'self');
   /* 기기: 링크의 d= 값이 있으면 미리 선택, 없으면 사장님이 화면에서 고름 */
@@ -1654,6 +2110,7 @@ function applyStoreName(name){
   }
   applyChecks(); applyLocks();
   if(typeof rvRender==='function') rvRender();
+  if(TRANSFER){ tRender(); tLoadReward(); }
   updateUI();
 
   /* 개발 확인용: ?dev=1 이면 저장된 진행을 무시하고 항상 첫 화면부터 */
@@ -1775,6 +2232,14 @@ function applyStoreName(name){
   } else {
     const jump=qs.get('step');if(FLOW.some(f=>f.id===jump))show(jump,false);
   }
+  if(TRANSFER){
+    /* 바로가기 메뉴는 단계 건너뛰기가 돼서 양도양수에선 숨김 */
+    const gn=document.querySelector('.guide-nav'); if(gn) gn.remove();
+    const ps=document.querySelector('#intro .page-sub'); if(ps) ps.textContent='양도양수 이관이 끝났어요. 전 사장님 계정에서 사장님 계정으로 바꾸는 방법을 알려드릴게요.';
+    const ib=document.querySelector('#intro .info-box .txt'); if(ib) ib.textContent='포스기 앞에서 진행해 주세요. 중간에 페이지를 닫아도 하시던 곳부터 이어서 진행됩니다.';
+    const ms=document.querySelector('#m-self .sel-sub'); if(ms) ms.textContent='화면을 따라 하시면 5분이면 끝납니다. 바쁜 매장 상황에 통화 시간을 줄일 수 있어요';
+    const c3s=document.querySelector('#c3 .page-hero .page-sub'); if(c3s) c3s.textContent='사장님 계정 전환까지 마쳐 주셔서 감사합니다. 담당자가 연락드려 프로모션과 이후 과정을 안내해 드릴 예정입니다.';
+  }
   if(qs.get('preview')==='1'){
     const banner=document.createElement('div');banner.className='guide-review';banner.textContent='검토용 미리보기 · 도움 요청과 진행 기록은 전송되지 않습니다.';document.querySelector('#app').prepend(banner);
   }
@@ -1790,6 +2255,7 @@ function applyStoreName(name){
   fetch(SYNC_ENDPOINT+'?s='+encodeURIComponent(sid)).then(r=>r.json()).then(d=>{
     if(!d || !d.ok || !d.reached) return;
     if(S.startedAt || Object.keys(S.steps||{}).length) return;  // 기다리는 사이 사장님이 시작함
+    if(TRANSFER) return;   /* 양도양수: 안내 확인부터 다시 (확인 완료 기록은 시트에서 자동 확인) */
     const upto=FLOW.findIndex(f=>f.label===d.reached);
     if(upto<0) return;
     const now=new Date().toISOString();
